@@ -1,0 +1,1000 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f5f3ef">
+<title>گالری آثار | BAROOK TANDIS</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --paper: #f5f3ef;
+  --ink: #202020;
+  --blue: #244fc5;
+  --muted: #85817a;
+  --line: #dedbd4;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Vazirmatn", sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+/* HEADER */
+
+.header {
+  height: 85px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(245,243,239,.94);
+  backdrop-filter: blur(12px);
+  position: sticky;
+  top: 0;
+  z-index: 20;
+}
+
+.logo {
+  display: flex;
+  flex-direction: column;
+  line-height: 1;
+}
+
+.logo strong {
+  font-size: 23px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.logo span {
+  font-size: 9px;
+  letter-spacing: 5px;
+  margin-top: 5px;
+  color: var(--muted);
+}
+
+.nav {
+  display: flex;
+  gap: 30px;
+  font-size: 12px;
+}
+
+.nav a {
+  transition: .3s;
+}
+
+.nav a:hover {
+  color: var(--blue);
+}
+
+.nav .active {
+  color: var(--blue);
+}
+
+.header-btn {
+  background: var(--blue);
+  color: white;
+  padding: 12px 21px;
+  font-size: 11px;
+  transition: .3s;
+}
+
+.header-btn:hover {
+  background: #173d9e;
+  transform: translateY(-3px);
+}
+
+/* HERO */
+
+.gallery-hero {
+  padding: 105px 8% 75px;
+  position: relative;
+}
+
+.hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 45px;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 30px;
+  height: 1px;
+  background: var(--blue);
+}
+
+.hero-count {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.hero-title {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  gap: 40px;
+}
+
+.hero-title h1 {
+  font-size: clamp(55px, 9vw, 125px);
+  line-height: 1.35;
+  font-weight: 800;
+  letter-spacing: -5px;
+}
+
+.hero-title h1 span {
+  color: var(--blue);
+}
+
+.hero-side {
+  max-width: 250px;
+  padding-bottom: 15px;
+}
+
+.hero-side p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 2.5;
+}
+
+.hero-line {
+  margin-top: 65px;
+  height: 1px;
+  background: var(--line);
+  position: relative;
+}
+
+.hero-line::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 75px;
+  height: 2px;
+  background: var(--blue);
+}
+
+/* INTRO TEXT */
+
+.gallery-intro {
+  padding: 25px 8% 55px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.gallery-intro p {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.gallery-intro strong {
+  color: var(--blue);
+  font-size: 12px;
+}
+
+/* GALLERY GRID */
+
+.gallery-wrapper {
+  padding: 0 8% 130px;
+}
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: 45px 22px;
+  align-items: start;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #e5e1da;
+  min-width: 0;
+  border: 0;
+  padding: 0;
+  text-align: right;
+  width: 100%;
+  appearance: none;
+  color: inherit;
+  display: block;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .9s cubic-bezier(.2,.7,.2,1), filter .5s;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.055);
+  filter: brightness(.88);
+}
+
+.gallery-item::after {
+  content: "↗";
+  position: absolute;
+  top: 15px;
+  left: 15px;
+  width: 38px;
+  height: 38px;
+  background: var(--paper);
+  color: var(--blue);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: .3s;
+  pointer-events: none;
+}
+
+.gallery-item:hover::after {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.gallery-item .image-number {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 10px 15px;
+  font-size: 10px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.gallery-item:nth-child(1) {
+  grid-column: 1 / 8;
+  height: 520px;
+}
+
+.gallery-item:nth-child(2) {
+  grid-column: 9 / 13;
+  margin-top: 115px;
+  height: 340px;
+}
+
+.gallery-item:nth-child(3) {
+  grid-column: 2 / 6;
+  height: 370px;
+  margin-top: 20px;
+}
+
+.gallery-item:nth-child(4) {
+  grid-column: 7 / 13;
+  height: 500px;
+}
+
+.gallery-item:nth-child(5) {
+  grid-column: 1 / 5;
+  height: 430px;
+}
+
+.gallery-item:nth-child(6) {
+  grid-column: 6 / 13;
+  height: 540px;
+  margin-top: 100px;
+}
+
+.gallery-item:nth-child(7) {
+  grid-column: 2 / 8;
+  height: 480px;
+}
+
+.gallery-item:nth-child(8) {
+  grid-column: 9 / 13;
+  height: 330px;
+  margin-top: 90px;
+}
+
+.gallery-item:nth-child(9) {
+  grid-column: 1 / 6;
+  height: 450px;
+}
+
+.gallery-item:nth-child(10) {
+  grid-column: 7 / 13;
+  height: 420px;
+  margin-top: 80px;
+}
+
+.gallery-item:nth-child(11) {
+  grid-column: 2 / 6;
+  height: 360px;
+}
+
+.gallery-item:nth-child(12) {
+  grid-column: 7 / 13;
+  height: 500px;
+}
+
+.gallery-item:nth-child(13) {
+  grid-column: 1 / 7;
+  height: 480px;
+}
+
+.gallery-item:nth-child(14) {
+  grid-column: 8 / 13;
+  height: 370px;
+  margin-top: 80px;
+}
+
+.gallery-item:nth-child(15) {
+  grid-column: 2 / 6;
+  height: 400px;
+}
+
+.gallery-item:nth-child(16) {
+  grid-column: 7 / 13;
+  height: 510px;
+}
+
+.gallery-item:nth-child(17) {
+  grid-column: 1 / 5;
+  height: 370px;
+}
+
+.gallery-item:nth-child(18) {
+  grid-column: 6 / 13;
+  height: 490px;
+  margin-top: 80px;
+}
+
+.gallery-item:nth-child(19) {
+  grid-column: 2 / 8;
+  height: 470px;
+}
+
+.gallery-item:nth-child(20) {
+  grid-column: 9 / 13;
+  height: 340px;
+  margin-top: 100px;
+}
+
+.gallery-item:nth-child(21) {
+  grid-column: 3 / 11;
+  height: 560px;
+  margin-top: 40px;
+}
+
+/* QUOTE */
+
+.gallery-quote {
+  padding: 120px 8%;
+  background: #202020;
+  color: white;
+  position: relative;
+  overflow: hidden;
+}
+
+.gallery-quote::before {
+  content: "21";
+  position: absolute;
+  left: 4%;
+  top: -100px;
+  font-size: 350px;
+  font-weight: 900;
+  color: #ffffff08;
+  line-height: 1;
+}
+
+.quote-label {
+  color: #9db2ff;
+  font-size: 11px;
+}
+
+.gallery-quote h2 {
+  font-size: clamp(38px, 6vw, 78px);
+  line-height: 1.8;
+  margin-top: 25px;
+  max-width: 900px;
+  position: relative;
+  z-index: 1;
+}
+
+.gallery-quote h2 span {
+  color: #94aaff;
+}
+
+/* FOOTER */
+
+.footer {
+  padding: 55px 8%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+  background: var(--paper);
+}
+
+.footer-brand strong {
+  font-size: 23px;
+  letter-spacing: 3px;
+  font-weight: 900;
+}
+
+.footer-brand span {
+  display: block;
+  font-size: 9px;
+  letter-spacing: 5px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.footer p {
+  font-size: 10px;
+  color: var(--muted);
+}
+
+/* LIGHTBOX */
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(15,15,15,.96);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 55px 8%;
+  opacity: 0;
+  visibility: hidden;
+  transition: .35s;
+}
+
+.lightbox.open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.lightbox-content {
+  max-width: 1050px;
+  max-height: 82vh;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.lightbox-content img {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  box-shadow: 0 25px 80px #0007;
+}
+
+.lightbox-close,
+.lightbox-arrow {
+  position: absolute;
+  border: 1px solid #ffffff50;
+  background: transparent;
+  color: white;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: .3s;
+}
+
+.lightbox-close {
+  top: 25px;
+  left: 30px;
+  width: 45px;
+  height: 45px;
+  font-size: 22px;
+}
+
+.lightbox-arrow {
+  width: 48px;
+  height: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+}
+
+.lightbox-close:hover,
+.lightbox-arrow:hover {
+  background: var(--blue);
+  border-color: var(--blue);
+}
+
+.lightbox-prev {
+  right: 25px;
+}
+
+.lightbox-next {
+  left: 25px;
+}
+
+.lightbox-info {
+  position: absolute;
+  bottom: 25px;
+  right: 8%;
+  left: 8%;
+  display: flex;
+  justify-content: space-between;
+  color: white;
+  font-size: 11px;
+}
+
+.lightbox-info span:last-child {
+  color: #aaa;
+}
+
+/* REVEAL */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(35px);
+  transition: .8s;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .header {
+    padding: 0 5%;
+  }
+
+  .nav {
+    gap: 15px;
+  }
+
+  .gallery-hero,
+  .gallery-wrapper,
+  .gallery-intro {
+    padding-left: 5%;
+    padding-right: 5%;
+  }
+
+  .gallery-grid {
+    gap: 25px 15px;
+  }
+
+  .gallery-item:nth-child(n) {
+    height: 340px;
+  }
+
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(4),
+  .gallery-item:nth-child(6),
+  .gallery-item:nth-child(13),
+  .gallery-item:nth-child(16),
+  .gallery-item:nth-child(18),
+  .gallery-item:nth-child(21) {
+    height: 420px;
+  }
+}
+
+@media(max-width: 600px) {
+  .header {
+    height: 72px;
+  }
+
+  .nav {
+    display: none;
+  }
+
+  .gallery-hero {
+    padding: 75px 6% 50px;
+  }
+
+  .hero-top {
+    margin-bottom: 30px;
+  }
+
+  .hero-title {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .hero-title h1 {
+    font-size: 61px;
+    letter-spacing: -3px;
+  }
+
+  .hero-side {
+    max-width: 100%;
+  }
+
+  .hero-line {
+    margin-top: 40px;
+  }
+
+  .gallery-intro {
+    padding: 20px 6% 40px;
+  }
+
+  .gallery-wrapper {
+    padding: 0 6% 85px;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 25px 12px;
+  }
+
+  .gallery-item:nth-child(n) {
+    grid-column: auto;
+    height: 230px;
+    margin-top: 0;
+  }
+
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(4),
+  .gallery-item:nth-child(7),
+  .gallery-item:nth-child(10),
+  .gallery-item:nth-child(13),
+  .gallery-item:nth-child(16),
+  .gallery-item:nth-child(19) {
+    height: 300px;
+  }
+
+  .gallery-item:nth-child(1),
+  .gallery-item:nth-child(6),
+  .gallery-item:nth-child(11),
+  .gallery-item:nth-child(16),
+  .gallery-item:nth-child(21) {
+    grid-column: 1 / -1;
+  }
+
+  .gallery-item:nth-child(21) {
+    height: 350px;
+  }
+
+  .gallery-quote {
+    padding: 85px 6%;
+  }
+
+  .gallery-quote h2 {
+    font-size: 38px;
+  }
+
+  .footer {
+    padding: 40px 6%;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .lightbox {
+    padding: 65px 12px;
+  }
+
+  .lightbox-close {
+    top: 12px;
+    left: 12px;
+  }
+
+  .lightbox-prev {
+    right: 8px;
+  }
+
+  .lightbox-next {
+    left: 8px;
+  }
+
+  .lightbox-arrow {
+    width: 38px;
+    height: 38px;
+  }
+
+  .lightbox-info {
+    bottom: 12px;
+    right: 15px;
+    left: 15px;
+  }
+}
+</style>
+</head>
+<link rel="stylesheet" href="assets/css/contact-widget.css">
+<body>
+
+<header class="header">
+  <a href="index.html" class="logo">
+    <strong>BAROOK</strong>
+    <span>TANDIS</span>
+  </a>
+
+  <nav class="nav">
+    <a href="index.html">صفحه اصلی</a>
+    <a href="index.html#collection">مجموعه آثار</a>
+    <a href="process.html">فرآیند ساخت</a>
+    <a href="gallery.html" class="active">گالری آثار</a>
+  </nav>
+
+  <a href="start-project.html" class="header-btn">شروع یک پروژه ↗</a>
+</header>
+
+<!-- HERO -->
+
+<section class="gallery-hero reveal">
+  <div class="hero-top">
+    <div class="eyebrow">BAROOK / ART COLLECTION</div>
+    <div class="hero-count">COLLECTION — 2026</div>
+  </div>
+
+  <div class="hero-title">
+    <h1>
+      آثاری برای
+      <span>ماندن.</span>
+    </h1>
+
+    <div class="hero-side">
+      <p>
+        هر اثر، حاصل یک نگاه متفاوت است.
+        مجموعه‌ای از فرم‌ها، ایده‌ها و جزئیاتی که هرکدام داستان خودشان را دارند.
+      </p>
+    </div>
+  </div>
+
+  <div class="hero-line"></div>
+</section>
+
+<!-- INTRO -->
+
+<div class="gallery-intro">
+  <p>نگاهی به مجموعه آثار باروک تندیس</p>
+  <strong>۰۱ — ۲۱ / WORKS</strong>
+</div>
+
+<!-- GALLERY -->
+
+<main class="gallery-wrapper">
+  <div class="gallery-grid" id="galleryGrid">
+
+    <button class="gallery-item reveal" data-index="0" aria-label="مشاهده اثر ۱">
+      <img src="assets/images/fffff.webp" alt="اثر شماره ۱">
+      <span class="image-number">01 / 21</span>
+    </button>
+
+    <button class="gallery-item reveal" data-index="1" aria-label="مشاهده اثر ۲">
+      <img src="assets/images/n,ldk.jfif" alt="اثر شماره ۲">
+      <span class="image-number">02 / 21</span>
+    </button>
+
+    <button class="gallery-item reveal" data-index="2" aria-label="مشاهده اثر ۳">
+      <img src="assets/images/ikvd.jfif" alt="اثر شماره ۳">
+      <span class="image-number">03 / 21</span>
+    </button>
+
+    <button class="gallery-item reveal" data-index="3" aria-label="مشاهده اثر ۴">
+      <img src="assets/images/666666666666666.jfif" alt="اثر شماره ۴">
+      <span class="image-number">04 / 21</span>
+    </button>
+
+    <button class="gallery-item reveal" data-index="4" aria-label="مشاهده اثر ۵">
+      <img src="assets/images/13.jfif" alt="اثر شماره ۵">
+      <span class="image-number">05 / 21</span>
+    </button>
+
+    <button class="gallery-item reveal" data-index="5" aria-label="مشاهده اثر ۶">
+      <img src="assets/images/12.jfif" alt="اثر شماره ۶">
+      <span class="image-number">06 / 21</span>
+    </button>
+
+    <button class="gallery-item reveal" data-index="6" aria-label="مشاهده اثر ۷">
+      <img src="assets/images/جوایز.jfif" alt="اثر شماره ۷">
+      <span class="image-number">07 / 21</span>
+    </button>
+
+    <button class="gallery-item reveal" data-index="7" aria-label="مشاهده اثر ۸">
+      <img src="assets/images/fd.jfif" alt="اثر شماره ۸">
+      <span class="image-number">08 / 21</span>
+    </button>
+
+    <button class="gallery-item reveal" data-index="8" aria-label="مشاهده اثر ۹">
+      <img src="assets/images/bd.jfif" alt="اثر شماره ۹">
+      <span class="image-number">09 / 21</span>
+    </button>
+
+    
+   
+  </div>
+</main>
+
+<!-- QUOTE -->
+
+<section class="gallery-quote reveal">
+  <div class="quote-label">BAROOK TANDIS / OUR VISION</div>
+
+  <h2>
+    بعضی چیزها ساخته می‌شوند؛
+    <span>بعضی چیزها ماندگار.</span>
+  </h2>
+</section>
+
+<!-- FOOTER -->
+
+<footer class="footer">
+  <a href="index.html" class="footer-brand">
+    <strong>BAROOK</strong>
+    <span>TANDIS</span>
+  </a>
+
+  <p>هر اثر، روایتی از هنر و خلاقیت است.</p>
+
+  <a href="index.html" style="font-size:11px">بازگشت به صفحه اصلی ↗</a>
+</footer>
+
+<!-- LIGHTBOX -->
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+  <button class="lightbox-close" id="closeLightbox" aria-label="بستن">×</button>
+
+  <button class="lightbox-arrow lightbox-prev" id="prevImage" aria-label="اثر قبلی">›</button>
+
+  <div class="lightbox-content">
+    <img id="lightboxImage" src="" alt="نمایش اثر">
+  </div>
+
+  <button class="lightbox-arrow lightbox-next" id="nextImage" aria-label="اثر بعدی">‹</button>
+
+  <div class="lightbox-info">
+    <span id="lightboxNumber">01 / 21</span>
+    <span>BAROOK TANDIS — ART COLLECTION</span>
+  </div>
+</div>
+
+<script>
+/* SCROLL REVEAL */
+
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add("visible");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+}, {
+  threshold: 0.08
+});
+
+document.querySelectorAll(".reveal").forEach(el => {
+  revealObserver.observe(el);
+});
+
+/* LIGHTBOX */
+
+const items = [...document.querySelectorAll(".gallery-item")];
+const lightbox = document.getElementById("lightbox");
+const lightboxImage = document.getElementById("lightboxImage");
+const lightboxNumber = document.getElementById("lightboxNumber");
+
+let currentIndex = 0;
+let previousFocus = null;
+
+function showImage(index) {
+  currentIndex = (index + items.length) % items.length;
+
+  const img = items[currentIndex].querySelector("img");
+
+  lightboxImage.src = img.src;
+  lightboxImage.alt = img.alt;
+
+  lightboxNumber.textContent =
+    String(currentIndex + 1).padStart(2, "0") + " / 21";
+}
+
+function openLightbox(index) {
+  previousFocus = document.activeElement;
+  showImage(index);
+
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+
+  document.getElementById("closeLightbox").focus();
+}
+
+function closeLightbox() {
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.style.overflow = "";
+
+  if (previousFocus) previousFocus.focus();
+}
+
+items.forEach((item, index) => {
+  item.addEventListener("click", () => openLightbox(index));
+});
+
+document.getElementById("closeLightbox").addEventListener("click", closeLightbox);
+
+document.getElementById("prevImage").addEventListener("click", () => {
+  showImage(currentIndex - 1);
+});
+
+document.getElementById("nextImage").addEventListener("click", () => {
+  showImage(currentIndex + 1);
+});
+
+lightbox.addEventListener("click", event => {
+  if (event.target === lightbox) closeLightbox();
+});
+
+document.addEventListener("keydown", event => {
+  if (!lightbox.classList.contains("open")) return;
+
+  if (event.key === "Escape") closeLightbox();
+  if (event.key === "ArrowLeft") showImage(currentIndex + 1);
+  if (event.key === "ArrowRight") showImage(currentIndex - 1);
+});
+
+/* TOUCH SWIPE */
+
+let touchStartX = 0;
+
+lightbox.addEventListener("touchstart", event => {
+  touchStartX = event.changedTouches[0].clientX;
+}, { passive: true });
+
+lightbox.addEventListener("touchend", event => {
+  const delta = event.changedTouches[0].clientX - touchStartX;
+
+  if (Math.abs(delta) < 45) return;
+
+  if (delta < 0) showImage(currentIndex + 1);
+  else showImage(currentIndex - 1);
+}, { passive: true });
+</script>
+<script src="assets/js/contact-widget.js"></script>
+</body>
+</html>
